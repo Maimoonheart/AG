@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!-- <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -256,7 +256,7 @@
             <div class="signature">
                 <p class="sign-off">With genuine care and appreciation,</p>
                 <div class="name">Adeyanju Abdulgafar (AG)</div>
-                <div class="role">LAUMSA Presidential Candidate</div>
+                <div class="role">ACCELERATED GROWTH</div>
             </div>
         </article>
 
@@ -394,6 +394,382 @@
 
         initHearts();
         animate();
+    </script>
+</body>
+</html> -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>A Message from AG</title>
+    <style>
+        /* --- CSS VARIABLES & RESET --- */
+        :root {
+            --red-primary: #D31027; 
+            --red-dark: #8E0E00;
+            --white: #ffffff;
+            --text-dark: #2c2c2c;
+            --font-serif: 'Georgia', serif;
+            --font-sans: 'Segoe UI', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none; /* Prevents text highlighting on tap */
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--red-primary) 0%, var(--red-dark) 100%);
+            color: var(--white);
+            font-family: var(--font-sans);
+            height: 100vh; /* Full viewport height */
+            overflow: hidden; /* No scrolling */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        /* --- BACKGROUND HEARTS --- */
+        #heart-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* --- PROGRESS BARS (Like Instagram Stories) --- */
+        .progress-container {
+            position: absolute;
+            top: 20px;
+            left: 10px;
+            right: 10px;
+            display: flex;
+            gap: 5px;
+            z-index: 20;
+        }
+
+        .progress-bar {
+            flex: 1;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 2px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--white);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .progress-fill.filled { width: 100%; }
+
+        /* --- SLIDE CONTAINER --- */
+        .story-container {
+            z-index: 10;
+            width: 100%;
+            max-width: 600px;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 40px;
+            text-align: center;
+            cursor: pointer; /* Indicates clickable */
+        }
+
+        /* --- SLIDES --- */
+        .slide {
+            display: none; /* Hidden by default */
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+            height: 80%;
+        }
+
+        .slide.active {
+            display: flex;
+            opacity: 1;
+            animation: floatUp 0.8s ease-out forwards;
+        }
+
+        /* Typography */
+        h1 {
+            font-family: var(--font-serif);
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            line-height: 1.2;
+            text-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+
+        p {
+            font-size: 1.25rem;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .highlight {
+            color: #FFD700; /* Gold for emphasis */
+            font-weight: bold;
+        }
+
+        /* Start Button Styling */
+        .start-btn {
+            background: var(--white);
+            color: var(--red-primary);
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border: none;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+            cursor: pointer;
+            animation: pulse 2s infinite;
+        }
+
+        .instruction {
+            margin-top: 20px;
+            font-size: 0.9rem;
+            opacity: 0.8;
+            animation: fadeBlink 2s infinite;
+        }
+
+        /* Signature Styling */
+        .signature-box {
+            border-top: 1px solid rgba(255,255,255,0.5);
+            padding-top: 20px;
+            margin-top: 20px;
+        }
+        .sig-name { font-family: var(--font-serif); font-size: 1.8rem; font-weight: bold; margin-bottom: 5px; }
+        .sig-title { font-size: 0.9rem; text-transform: uppercase; letter-spacing: 2px; }
+
+        /* Animations */
+        @keyframes floatUp {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes fadeBlink {
+            0%, 100% { opacity: 0.4; }
+            50% { opacity: 1; }
+        }
+
+    </style>
+</head>
+<body>
+
+    <audio id="bg-music" loop>
+        <source src="https://cdn.pixabay.com/audio/2022/02/10/audio_291f463388.mp3" type="audio/mpeg">
+    </audio>
+
+    <canvas id="heart-canvas"></canvas>
+
+    <div class="progress-container" id="progress-container">
+        </div>
+
+    <div class="story-container" id="story-box" onclick="nextSlide()">
+        
+        <div class="slide active" id="slide-0">
+            <h1>A Message<br>For LAUMSA</h1>
+            <button class="start-btn">Tap to Open ❤️</button>
+            <!-- <p style="margin-top: 30px; font-size: 0.9rem; opacity: 0.8;">(Turn up your volume)</p> -->
+        </div>
+
+        <div class="slide">
+            <h1>Happy<br>Valentine's Day</h1>
+            <p>To the amazing members of our association...</p>
+            <div class="instruction">Tap to continue</div>
+        </div>
+
+        <div class="slide">
+            <p>Today is about love, and I want you to know that my decision to serve and lead is rooted deeply in <span class="highlight">my love for this association</span> and every single one of you.</p>
+            <p>Your dreams, your struggles, your growth, and your voices matter to me.</p>
+        </div>
+
+        <div class="slide">
+            <p>I believe in us, in what we have built together and in the beautiful future ahead of us.</p>
+            <p>I am committed not just to leading, but to <span class="highlight">listening, supporting, and standing for you</span> at all times.</p>
+        </div>
+
+        <div class="slide">
+            <p>Thank you for trusting, supporting, and believing in this journey.</p>
+            <p>Together, we will keep moving forward, <span class="highlight">stronger and more united</span> than ever.</p>
+        </div>
+
+        <div class="slide">
+            <p style="font-style: italic;">With genuine care and appreciation,</p>
+            <div class="signature-box">
+                <div class="sig-name">Adeyanju Abdulgafar (AG)</div>
+                <div class="sig-title">ACCELERATED GROWTH</div>
+            </div>
+            <button class="start-btn" style="margin-top: 40px; font-size: 1rem;" onclick="location.reload()">Replay ↻</button>
+        </div>
+
+    </div>
+
+    <script>
+        // --- CONFIGURATION ---
+        const slides = document.querySelectorAll('.slide');
+        const progressContainer = document.getElementById('progress-container');
+        const music = document.getElementById('bg-music');
+        let currentSlide = 0;
+        let isMusicPlaying = false;
+
+        // --- 1. SETUP PROGRESS BARS ---
+        // Create a progress bar for every slide except the first "Start" screen
+        const totalStorySlides = slides.length - 1; 
+        
+        for (let i = 0; i < totalStorySlides; i++) {
+            let bar = document.createElement('div');
+            bar.className = 'progress-bar';
+            let fill = document.createElement('div');
+            fill.className = 'progress-fill';
+           fill.id = `fill-${i + 1}`; // IDs match slide index 1-5
+            bar.appendChild(fill);
+            progressContainer.appendChild(bar);
+        }
+
+        // --- 2. NAVIGATION LOGIC ---
+        function nextSlide() {
+            // If on last slide, do nothing (replay button handles reset)
+            if (currentSlide >= slides.length - 1) return;
+
+            // HANDLE AUDIO ON FIRST TAP
+            if (currentSlide === 0 && !isMusicPlaying) {
+                music.volume = 0.6; // Set comfortable volume
+                music.play().then(() => {
+                    console.log("Music started");
+                }).catch(e => console.log("Audio permission error:", e));
+                isMusicPlaying = true;
+                
+                // Show progress bars only after start
+                progressContainer.style.opacity = '1';
+            }
+
+            // Hide current
+            slides[currentSlide].classList.remove('active');
+            
+            // Increment
+            currentSlide++;
+
+            // Show next
+            slides[currentSlide].classList.add('active');
+
+            // Update Progress Bar
+            // If we are on slide 1, fill progress bar 1, etc.
+            if (currentSlide > 0) {
+                updateProgress(currentSlide);
+            }
+        }
+
+        function updateProgress(index) {
+            // Fill the bar corresponding to the current slide
+            // And ensure all previous bars are filled
+            for (let i = 1; i <= totalStorySlides; i++) {
+                const el = document.getElementById(`fill-${i}`);
+                if (i <= index) {
+                    el.classList.add('filled');
+                } else {
+                    el.classList.remove('filled');
+                }
+            }
+        }
+
+        // --- 3. BACKGROUND HEART ANIMATION (CANVAS) ---
+        const canvas = document.getElementById('heart-canvas');
+        const ctx = canvas.getContext('2d');
+        let width, height;
+        let hearts = [];
+
+        function resize() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resize);
+        resize();
+
+        class Heart {
+            constructor() {
+                this.init();
+            }
+
+            init() {
+                this.x = Math.random() * width;
+                this.y = height + Math.random() * 100;
+                this.speed = Math.random() * 2 + 1; // Faster upward movement
+                this.size = Math.random() * 15 + 5;
+                this.opacity = Math.random() * 0.3 + 0.1;
+                this.wobble = Math.random() * Math.PI * 2;
+            }
+
+            update() {
+                this.y -= this.speed;
+                this.x += Math.sin(this.wobble) * 0.5;
+                this.wobble += 0.05;
+
+                if (this.y < -50) this.init(); // Reset when off screen
+            }
+
+            draw() {
+                ctx.fillStyle = `rgba(255, 255, 255, ${this.opacity})`;
+                ctx.beginPath();
+                // Heart math
+                let t = this.size;
+                ctx.moveTo(this.x, this.y + t * 0.3);
+                ctx.bezierCurveTo(this.x, this.y, this.x - t / 2, this.y, this.x - t / 2, this.y + t * 0.3);
+                ctx.bezierCurveTo(this.x - t / 2, this.y + t * 0.8, this.x, this.y + t * 0.8, this.x, this.y + t);
+                ctx.bezierCurveTo(this.x, this.y + t * 0.8, this.x + t / 2, this.y + t * 0.8, this.x + t / 2, this.y + t * 0.3);
+                ctx.bezierCurveTo(this.x + t / 2, this.y, this.x, this.y, this.x, this.y + t * 0.3);
+                ctx.fill();
+            }
+        }
+
+        // Create hearts
+        for (let i = 0; i < 40; i++) {
+            hearts.push(new Heart());
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, width, height);
+            hearts.forEach(h => {
+                h.update();
+                h.draw();
+            });
+            requestAnimationFrame(animate);
+        }
+        animate();
+
     </script>
 </body>
 </html>
