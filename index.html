@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Happy Valentine's Day - LAUMSA</title>
+    <style>
+        /* --- CSS RESET & VARIABLES --- */
+        :root {
+            --bg-red-deep: #8E0E00;  /* Deep crimson */
+            --bg-red-bright: #1F1C18; /* Darker tone for contrast or gradient mix */
+            --card-white: #ffffff;
+            --text-main: #333333;
+            --text-highlight: #D31027; /* Bright Valentine Red */
+            --shadow-soft: 0 10px 40px rgba(0,0,0,0.3);
+            
+            /* Fluid Typography: Scales between 1rem and 3rem depending on screen width */
+            --font-h1: clamp(2rem, 5vw, 3.5rem); 
+            --font-p: clamp(1rem, 2.5vw, 1.2rem);
+            --font-body: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            --font-serif: 'Georgia', serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent; /* Removes blue tap box on mobile */
+        }
+
+        body {
+            font-family: var(--font-body);
+            background: linear-gradient(135deg, #D31027 0%, #EA384D 100%);
+            color: var(--text-main);
+            min-height: 100vh;
+            /* Flexbox for perfect centering */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+            padding: 20px;
+        }
+
+        /* --- BACKGROUND CANVAS --- */
+        #heart-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* --- MUSIC CONTROL --- */
+        .music-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.95);
+            border: none;
+            padding: 10px 15px;
+            border-radius: 50px;
+            color: var(--text-highlight);
+            font-weight: bold;
+            font-size: 0.9rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            cursor: pointer;
+            transition: transform 0.2s ease, background 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .music-toggle:active {
+            transform: scale(0.95);
+        }
+
+        /* --- MAIN LAYOUT --- */
+        .container {
+            width: 100%;
+            max-width: 700px; /* Optimal reading width */
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            margin-top: 20px;
+            margin-bottom: 20px;
+        }
+
+        /* --- HEADER SECTION --- */
+        .header {
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-family: var(--font-serif);
+            font-size: var(--font-h1);
+            color: #fff;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            line-height: 1.2;
+            margin-bottom: 10px;
+            animation: fadeInDown 1s ease-out forwards;
+        }
+
+        .header p {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 600;
+            animation: fadeIn 1.5s ease 0.5s forwards;
+            opacity: 0;
+        }
+
+        /* --- CARD DESIGN --- */
+        .card {
+            background: var(--card-white);
+            padding: clamp(20px, 5vw, 50px); /* Responsive padding */
+            border-radius: 20px;
+            box-shadow: var(--shadow-soft);
+            position: relative;
+            transform: translateY(20px);
+            opacity: 0;
+            transition: opacity 1s ease, transform 1s ease;
+        }
+
+        .card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Decorative top accent */
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 5px;
+            background: var(--text-highlight);
+            border-radius: 0 0 10px 10px;
+        }
+
+        .message-body {
+            font-size: var(--font-p);
+            line-height: 1.7;
+            text-align: justify; /* Clean edges */
+            text-align-last: center; /* Center last lines */
+            color: #444;
+            margin-bottom: 30px;
+        }
+
+        .highlight {
+            color: var(--text-highlight);
+            font-weight: 700;
+        }
+
+        /* --- SIGNATURE SECTION --- */
+        .signature {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+
+        .sign-off {
+            font-style: italic;
+            color: #666;
+            margin-bottom: 10px;
+            font-size: 1rem;
+        }
+
+        .name {
+            font-family: var(--font-serif);
+            font-size: 1.5rem;
+            color: var(--text-highlight);
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .role {
+            font-size: 0.85rem;
+            color: #888;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: bold;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            margin-top: 40px;
+            color: rgba(255,255,255,0.7);
+            font-size: 0.8rem;
+            padding-bottom: 20px;
+        }
+
+        /* --- ANIMATIONS --- */
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+
+        /* --- MOBILE SPECIFIC TWEAKS --- */
+        @media (max-width: 480px) {
+            .message-body {
+                text-align: left; /* Easier to read on very small screens */
+            }
+            .header h1 {
+                margin-top: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="bg-music" loop>
+        <source src="https://open.spotify.com/track/1iHqhI5BZ5LoV4DiG0c9Iv?si=vnxmY0vWSCC9or-08qjIfA" type="audio/mpeg">
+        <source src="https://open.spotify.com/track/1iHqhI5BZ5LoV4DiG0c9Iv?si=vnxmY0vWSCC9or-08qjIfA" type="audio/mp3">
+    </audio>
+
+    <button class="music-toggle" onclick="toggleAudio()">
+        <span id="music-icon">🔇</span>
+        <span id="music-text">Play Music</span>
+    </button>
+
+    <canvas id="heart-canvas"></canvas>
+
+    <main class="container">
+        
+        <header class="header">
+            <h1>Happy Valentine's Day</h1>
+            <p>To My LAUMSA Family</p>
+        </header>
+
+        <article class="card" id="main-card">
+            <div class="message-body">
+                <p>
+                    Today is about love, and I want you to know that my decision to serve and lead is rooted deeply in <span class="highlight">my love for this association</span> and every single one of you. Your dreams, your struggles, your growth, and your voices matter to me.
+                </p>
+                <br>
+                <p>
+                    I believe in us, in what we have built together and in the beautiful future ahead of us. I am committed not just to leading, but to <span class="highlight">listening, supporting, and standing for you</span> at all times.
+                </p>
+                <br>
+                <p>
+                    Thank you for trusting, supporting, and believing in this journey. Together, we will keep moving forward, <span class="highlight">stronger and more united</span> than ever.
+                </p>
+            </div>
+
+            <div class="signature">
+                <p class="sign-off">With genuine care and appreciation,</p>
+                <div class="name">Adeyanju Abdulgafar (AG)</div>
+                <div class="role">LAUMSA Presidential Candidate</div>
+            </div>
+        </article>
+
+        <footer>
+            Happy Valentine’s Day, LAUMSA ❤️
+        </footer>
+
+    </main>
+
+    <script>
+        // --- 1. CARD ENTRANCE ANIMATION ---
+        // Triggered after a short delay for smooth effect
+        window.onload = () => {
+            setTimeout(() => {
+                document.getElementById('main-card').classList.add('visible');
+            }, 300);
+        };
+
+        // --- 2. AUDIO TOGGLE LOGIC ---
+        const audio = document.getElementById('bg-music');
+        const btn = document.querySelector('.music-toggle');
+        const icon = document.getElementById('music-icon');
+        const text = document.getElementById('music-text');
+        let isPlaying = false;
+
+        function toggleAudio() {
+            if (isPlaying) {
+                audio.pause();
+                icon.innerText = "🔇";
+                text.innerText = "Play Music";
+            } else {
+                // Promise handling for modern browsers
+                let playPromise = audio.play();
+                if (playPromise !== undefined) {
+                    playPromise.then(_ => {
+                        icon.innerText = "🎵";
+                        text.innerText = "Pause";
+                    }).catch(error => {
+                        console.log("Audio load error or blocked: ", error);
+                        alert("Could not load the audio stream. Please check your internet connection.");
+                    });
+                }
+            }
+            isPlaying = !isPlaying;
+        }
+
+        // --- 3. RESPONSIVE HEART CANVAS ANIMATION ---
+        const canvas = document.getElementById('heart-canvas');
+        const ctx = canvas.getContext('2d');
+        let width, height;
+        let hearts = [];
+
+        // Resize function keeps canvas sharp on all devices
+        function resize() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resize);
+        resize();
+
+        class Heart {
+            constructor() {
+                this.reset();
+                // Randomize starting y to fill screen initially
+                this.y = Math.random() * height; 
+            }
+
+            reset() {
+                this.x = Math.random() * width;
+                this.y = height + 50;
+                this.speed = Math.random() * 1.5 + 0.5; // Slow, elegant float
+                this.size = Math.random() * 10 + 5; // Variation in size
+                this.opacity = Math.random() * 0.5 + 0.1;
+                this.wobble = Math.random() * Math.PI * 2;
+                this.wobbleSpeed = Math.random() * 0.02;
+            }
+
+            update() {
+                this.y -= this.speed;
+                this.wobble += this.wobbleSpeed;
+                this.x += Math.sin(this.wobble) * 0.5;
+
+                if (this.y < -50) {
+                    this.reset();
+                }
+            }
+
+            draw() {
+                ctx.fillStyle = `rgba(255, 255, 255, ${this.opacity})`;
+                ctx.beginPath();
+                // Heart shape math
+                let topCurve = this.size * 0.3;
+                ctx.moveTo(this.x, this.y + topCurve);
+                ctx.bezierCurveTo(
+                    this.x, this.y, 
+                    this.x - this.size / 2, this.y, 
+                    this.x - this.size / 2, this.y + topCurve
+                );
+                ctx.bezierCurveTo(
+                    this.x - this.size / 2, this.y + (this.size + topCurve) / 2, 
+                    this.x, this.y + (this.size + topCurve) / 2, 
+                    this.x, this.y + this.size
+                );
+                ctx.bezierCurveTo(
+                    this.x, this.y + (this.size + topCurve) / 2, 
+                    this.x + this.size / 2, this.y + (this.size + topCurve) / 2, 
+                    this.x + this.size / 2, this.y + topCurve
+                );
+                ctx.bezierCurveTo(
+                    this.x + this.size / 2, this.y, 
+                    this.x, this.y, 
+                    this.x, this.y + topCurve
+                );
+                ctx.fill();
+            }
+        }
+
+        // Create hearts based on screen size (performance optimization)
+        function initHearts() {
+            hearts = [];
+            const count = window.innerWidth < 600 ? 25 : 60; // Fewer hearts on mobile
+            for (let i = 0; i < count; i++) {
+                hearts.push(new Heart());
+            }
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, width, height);
+            hearts.forEach(h => {
+                h.update();
+                h.draw();
+            });
+            requestAnimationFrame(animate);
+        }
+
+        initHearts();
+        animate();
+    </script>
+</body>
+</html>
